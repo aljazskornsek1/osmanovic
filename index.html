@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priori Zavarovanje d.o.o. | Premium redesign</title>
+  <meta name="description" content="Premium prenova spletne strani Priori Zavarovanje d.o.o. – zavarovalno posredovanje, ocena tveganja, optimizacija stroškov in strokovno svetovanje." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#031225;
+      --navy-2:#061b36;
+      --blue:#C9A24A;
+      --blue-2:#F2D27A;
+      --cyan:#FFF1B8;
+      --white:#ffffff;
+      --muted:#aebed3;
+      --soft:#f7f4ec;
+      --ink:#07182f;
+      --line:rgba(255,255,255,.12);
+      --glass:rgba(255,255,255,.065);
+      --shadow:0 30px 90px rgba(0,0,0,.35);
+      --radius:32px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--navy);
+      color:var(--white);
+      overflow-x:hidden;
+    }
+
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+
+    .container{
+      width:min(1280px,calc(100% - 40px));
+      margin-inline:auto;
+    }
+
+    .topbar{
+      background:#020b17;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      color:#d7e8ff;
+      font-size:14px;
+    }
+    .topbar-inner{
+      min-height:42px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    .topbar-links{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(2,10,20,.88);
+      backdrop-filter:blur(22px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      min-height:86px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width:max-content;
+    }
+    .brand-mark{
+      width:56px;
+      height:56px;
+      border-radius:18px;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(circle at 25% 20%, #aee8ff 0 12%, transparent 34%),
+        linear-gradient(135deg,#0A84FF,#003a86 70%);
+      box-shadow:0 20px 50px rgba(10,132,255,.35);
+      font-weight:900;
+      letter-spacing:-.08em;
+      font-size:24px;
+    }
+    .brand small{
+      display:block;
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.32em;
+      color:#9bd6ff;
+      font-weight:700;
+    }
+    .brand strong{
+      display:block;
+      margin-top:3px;
+      font-size:20px;
+      letter-spacing:.13em;
+      font-weight:900;
+    }
+
+    .menu{
+      display:flex;
+      align-items:center;
+      gap:5px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .menu a{
+      color:#e8f3ff;
+      font-size:14px;
+      font-weight:600;
+      padding:10px 14px;
+      border-radius:999px;
+      transition:.25s ease;
+    }
+    .menu a:hover{
+      background:rgba(255,255,255,.09);
+      color:white;
+    }
+    .nav-cta{
+      min-width:max-content;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:13px 18px;
+      border-radius:999px;
+      background:white;
+      color:var(--navy);
+      font-weight:800;
+      box-shadow:0 12px 34px rgba(255,255,255,.12);
+    }
+
+    .mobile-toggle{display:none}
+
+    .hero{
+      position:relative;
+      isolation:isolate;
+      overflow:hidden;
+      min-height:820px;
+      display:flex;
+      align-items:center;
+      padding:90px 0 110px;
+      background:
+        linear-gradient(112deg,rgba(2,10,20,.98) 0%,rgba(3,18,37,.94) 48%,rgba(3,18,37,.48) 100%),
+        url("https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=2200&q=85") center/cover;
+    }
+    .hero:before{
+      content:"";
+      position:absolute;
+      inset:auto -10% -32% -10%;
+      height:420px;
+      background:radial-gradient(circle,#F2D27A 0%,rgba(201,162,74,.18) 34%,transparent 70%);
+      filter:blur(80px);
+      opacity:.45;
+      z-index:-1;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:70px;
+      align-items:center;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 16px;
+      border:1px solid rgba(242,210,122,.32);
+      border-radius:999px;
+      background:rgba(242,210,122,.10);
+      color:#fff1b8;
+      font-weight:700;
+      font-size:14px;
+      margin-bottom:24px;
+    }
+    .hero h1{
+      font-size:clamp(48px,6vw,86px);
+      line-height:.98;
+      letter-spacing:-.055em;
+      font-weight:900;
+      max-width:860px;
+    }
+    .hero p{
+      margin-top:26px;
+      color:#d3dfef;
+      font-size:clamp(18px,1.65vw,22px);
+      line-height:1.75;
+      max-width:710px;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+      margin-top:40px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:58px;
+      padding:0 26px;
+      border-radius:999px;
+      font-weight:850;
+      transition:.25s ease;
+      border:1px solid transparent;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,#8A6A25,#F2D27A 48%,#A77D2C);
+      color:#07182f;
+      box-shadow:0 22px 52px rgba(201,162,74,.28);
+    }
+    .btn-primary:hover{transform:translateY(-3px);background:#F2D27A}
+    .btn-secondary{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.16);
+      color:white;
+    }
+    .btn-secondary:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+
+    .hero-panel{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,rgba(255,255,255,.105),rgba(255,255,255,.045));
+      border-radius:42px;
+      padding:18px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+    }
+    .hero-panel img{
+      height:410px;
+      width:100%;
+      object-fit:cover;
+      border-radius:30px;
+    }
+    .panel-stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:14px;
+    }
+    .panel-stat{
+      padding:18px;
+      border-radius:22px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.08);
+      text-align:center;
+    }
+    .panel-stat strong{
+      font-size:26px;
+      display:block;
+    }
+    .panel-stat span{
+      display:block;
+      margin-top:4px;
+      color:#c5d4e8;
+      font-size:12px;
+      line-height:1.35;
+    }
+
+    section{padding:110px 0}
+    .light{
+      background:var(--soft);
+      color:var(--ink);
+    }
+    .dark{
+      background:var(--navy);
+      color:white;
+    }
+    .section-head{
+      max-width:820px;
+      margin-bottom:54px;
+    }
+    .section-head.center{
+      text-align:center;
+      margin-inline:auto;
+    }
+    .kicker{
+      color:#C9A24A;
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:.28em;
+      font-weight:900;
+      margin-bottom:14px;
+    }
+    .section-title{
+      font-size:clamp(36px,4.2vw,60px);
+      line-height:1.04;
+      letter-spacing:-.04em;
+      font-weight:900;
+    }
+    .section-text{
+      margin-top:20px;
+      color:#5f6f83;
+      line-height:1.8;
+      font-size:18px;
+    }
+    .dark .section-text{color:#c8d6e8}
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:24px;
+    }
+    .card{
+      background:white;
+      color:var(--ink);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:0 24px 60px rgba(7,24,47,.10);
+      transition:.28s ease;
+      border:1px solid rgba(7,24,47,.06);
+    }
+    .card:hover{transform:translateY(-8px);box-shadow:0 34px 75px rgba(7,24,47,.16)}
+    .card-img{
+      height:235px;
+      overflow:hidden;
+    }
+    .card-img img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:.6s ease;
+    }
+    .card:hover .card-img img{transform:scale(1.08)}
+    .card-body{padding:30px}
+    .icon{
+      width:54px;
+      height:54px;
+      border-radius:18px;
+      display:grid;
+      place-items:center;
+      background:#fff5d6;
+      color:#C9A24A;
+      font-size:24px;
+      margin-bottom:20px;
+    }
+    .card h3{
+      font-size:24px;
+      letter-spacing:-.02em;
+      margin-bottom:12px;
+    }
+    .card p{
+      color:#657486;
+      line-height:1.75;
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns:.92fr 1.08fr;
+      gap:70px;
+      align-items:center;
+    }
+    .glass-box{
+      background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.045));
+      border:1px solid var(--line);
+      border-radius:42px;
+      padding:34px;
+      box-shadow:var(--shadow);
+    }
+    .benefits{
+      display:grid;
+      gap:16px;
+    }
+    .benefit{
+      display:flex;
+      gap:15px;
+      align-items:flex-start;
+      padding:20px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:22px;
+      color:#eaf4ff;
+    }
+    .check{
+      flex:0 0 auto;
+      width:28px;
+      height:28px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#8A6A25,#F2D27A 48%,#A77D2C);
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      font-size:15px;
+    }
+
+    .process-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+    .step{
+      padding:28px;
+      border-radius:28px;
+      background:white;
+      border:1px solid rgba(7,24,47,.07);
+      box-shadow:0 18px 55px rgba(7,24,47,.08);
+    }
+    .step-num{
+      color:#C9A24A;
+      font-weight:900;
+      letter-spacing:.12em;
+      margin-bottom:20px;
+    }
+    .step h3{font-size:22px;margin-bottom:12px}
+    .step p{color:#657486;line-height:1.7}
+
+    .reference-strip{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:16px;
+      margin-top:34px;
+    }
+    .ref{
+      min-height:112px;
+      border-radius:26px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.10);
+      display:grid;
+      place-items:center;
+      color:#d7e9ff;
+      font-weight:850;
+      text-align:center;
+      padding:18px;
+    }
+
+    .contact{
+      background:
+        radial-gradient(circle at 15% 15%,rgba(10,132,255,.24),transparent 35%),
+        linear-gradient(180deg,#061b36,#031225);
+    }
+    .contact-grid{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:52px;
+      align-items:start;
+    }
+    .contact-card{
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.11);
+      border-radius:28px;
+      padding:26px;
+      margin-top:22px;
+      color:#dcecff;
+    }
+    .contact-card strong{
+      color:white;
+      display:block;
+      margin-bottom:8px;
+      font-size:18px;
+    }
+    .form{
+      background:white;
+      color:var(--ink);
+      border-radius:38px;
+      padding:38px;
+      box-shadow:var(--shadow);
+    }
+    .field{
+      display:grid;
+      gap:8px;
+      margin-bottom:18px;
+    }
+    .field label{
+      font-size:14px;
+      font-weight:800;
+    }
+    input,select,textarea{
+      width:100%;
+      border:1px solid #dce4ee;
+      border-radius:16px;
+      padding:15px 16px;
+      font:inherit;
+      outline:none;
+      transition:.2s ease;
+      background:white;
+    }
+    input:focus,select:focus,textarea:focus{
+      border-color:#C9A24A;
+      box-shadow:0 0 0 4px rgba(10,132,255,.11);
+    }
+    textarea{min-height:140px;resize:vertical}
+    .form-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+    .submit{
+      width:100%;
+      border:0;
+      cursor:pointer;
+      margin-top:8px;
+    }
+
+    footer{
+      background:#020b17;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:#aebed3;
+      padding:48px 0;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr .8fr;
+      gap:28px;
+      align-items:start;
+    }
+    footer h4{color:white;margin-bottom:14px}
+    footer p,footer a{
+      color:#aebed3;
+      line-height:1.8;
+      font-size:14px;
+    }
+    .copy{
+      margin-top:36px;
+      padding-top:22px;
+      border-top:1px solid rgba(255,255,255,.08);
+      font-size:13px;
+      color:#71829a;
+    }
+
+    @media(max-width:1150px){
+      .menu,.nav-cta{display:none}
+      .mobile-toggle{
+        display:grid;
+        place-items:center;
+        width:44px;
+        height:44px;
+        border:1px solid var(--line);
+        border-radius:14px;
+        background:transparent;
+        color:white;
+        cursor:pointer;
+      }
+      .mobile-menu{
+        display:none;
+        padding:0 0 18px;
+      }
+      .mobile-menu.active{
+        display:grid;
+        gap:8px;
+      }
+      .mobile-menu a{
+        padding:14px;
+        border-radius:14px;
+        background:rgba(255,255,255,.06);
+        color:white;
+      }
+    }
+    @media(max-width:980px){
+      .hero-grid,.split,.contact-grid,.footer-grid{grid-template-columns:1fr}
+      .hero{min-height:auto}
+      .cards{grid-template-columns:1fr 1fr}
+      .process-grid{grid-template-columns:1fr 1fr}
+      .reference-strip{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:640px){
+      .container{width:min(100% - 28px,1280px)}
+      .topbar-inner{justify-content:center;text-align:center}
+      .hero h1{font-size:46px}
+      section{padding:78px 0}
+      .cards,.process-grid,.reference-strip,.form-row,.panel-stats{grid-template-columns:1fr}
+      .hero-panel img{height:280px}
+      .form{padding:24px}
+      .brand strong{font-size:16px}
+      .brand small{font-size:10px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-links">
+        <span>☎ 02 229 85 12</span>
+        <span>✉ info@priori-zav.si</span>
+        <span>📍 Cafova ulica 8, 2000 Maribor</span>
+      </div>
+      <a href="https://eportal.priori-zav.si" target="_blank" rel="noopener">Vstop v e-portal →</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#domov" aria-label="Priori Zavarovanje">
+        <div class="brand-mark">P</div>
+        <div>
+          <small>Zavarovalno posredovanje</small>
+          <strong>PRIORI</strong>
+        </div>
+      </a>
+
+      <nav class="menu" aria-label="Glavna navigacija">
+        <a href="#domov">Domov</a>
+        <a href="#podjetje">O podjetju</a>
+        <a href="#storitve">Storitve</a>
+        <a href="#strategija">Strategija</a>
+        <a href="#reference">Reference</a>
+        <a href="#prednosti">Prednosti</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <a class="nav-cta" href="#kontakt">Povpraševanje</a>
+      <button class="mobile-toggle" onclick="document.querySelector('.mobile-menu').classList.toggle('active')" aria-label="Odpri meni">☰</button>
+    </div>
+    <div class="container mobile-menu">
+      <a href="#domov">Domov</a>
+      <a href="#podjetje">O podjetju</a>
+      <a href="#storitve">Storitve</a>
+      <a href="#strategija">Strategija</a>
+      <a href="#reference">Reference</a>
+      <a href="#prednosti">Prednosti</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="domov">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">● Exclusive risk advisory</div>
+          <h1>Zavarovalna strategija za zahtevne naročnike.</h1>
+          <p>
+            Diskretno, strateško in visoko personalizirano zavarovalno posredovanje za podjetja, vodstva in posameznike, ki želijo več kot standardno polico.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#kontakt">Zasebno povpraševanje →</a>
+            <a class="btn btn-secondary" href="#storitve">Naš pristop</a>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=85" alt="Zavarovalno svetovanje">
+          <div class="panel-stats">
+            <div class="panel-stat">
+              <strong>01</strong>
+              <span>ocena tveganja</span>
+            </div>
+            <div class="panel-stat">
+              <strong>02</strong>
+              <span>optimizacija stroškov</span>
+            </div>
+            <div class="panel-stat">
+              <strong>03</strong>
+              <span>podpora pri škodah</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="light" id="storitve">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Storitve</div>
+          <h2 class="section-title">Concierge pristop k zavarovalnemu posredovanju.</h2>
+          <p class="section-text">
+            Stran je zasnovana kot premium predstavitev strokovnega partnerja: manj generičnosti, več zaupanja, več elegance in jasen občutek ekskluzivnosti.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85" alt="Ocena tveganja">
+            </div>
+            <div class="card-body">
+              <div class="icon">⌁</div>
+              <h3>Ocena tveganja</h3>
+              <p>Strokovno podprt pregled tveganj, obstoječih zavarovanj in področij, kjer lahko nastanejo nepotrebne vrzeli.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1400&q=85" alt="Optimizacija stroškov">
+            </div>
+            <div class="card-body">
+              <div class="icon">↗</div>
+              <h3>Optimizacija stroškov</h3>
+              <p>Usklajevanje zavarovalnih stroškov s kakovostjo, obsegom kritij in dejanskimi potrebami naročnika.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1400&q=85" alt="Svetovanje v primeru škod">
+            </div>
+            <div class="card-body">
+              <div class="icon">✓</div>
+              <h3>Svetovanje pri škodah</h3>
+              <p>Usmerjanje pri prijavi škod, razumevanju postopkov in komunikaciji z zavarovalnicami.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark" id="podjetje">
+      <div class="container split">
+        <div>
+          <div class="kicker">O podjetju</div>
+          <h2 class="section-title">Diskretnost, nadzor in strateška presoja.</h2>
+          <p class="section-text">
+            Nova podoba temelji na občutku zasebnega svetovanja: temna luksuzna podlaga, zlati poudarki, umirjena tipografija in jasna prezentacija vrednosti.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#kontakt">Dogovor za sestanek</a>
+            <a class="btn btn-secondary" href="#prednosti">Zakaj Priori?</a>
+          </div>
+        </div>
+
+        <div class="glass-box">
+          <div class="benefits">
+            <div class="benefit"><span class="check">✓</span><div><strong>Individualna analiza</strong><br>Vsaka rešitev se oblikuje na podlagi dejanskih potreb in tveganj.</div></div>
+            <div class="benefit"><span class="check">✓</span><div><strong>Jasna komunikacija</strong><br>Stranka razume kritja, izključitve, pogoje in stroške.</div></div>
+            <div class="benefit"><span class="check">✓</span><div><strong>Dolgoročno partnerstvo</strong><br>Podpora ni omejena samo na sklenitev zavarovanja.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="light" id="strategija">
+      <div class="container">
+        <div class="section-head center">
+          <div class="kicker">Strategija</div>
+          <h2 class="section-title">Od pregleda do optimizirane rešitve.</h2>
+          <p class="section-text">
+            Namesto statične predstavitve storitev stran jasno pokaže proces dela in profesionalno metodologijo.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <div class="step">
+            <div class="step-num">01</div>
+            <h3>Pregled stanja</h3>
+            <p>Analiza obstoječih polic, stroškov, kritij in poslovnih ali osebnih tveganj.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <h3>Ocena tveganj</h3>
+            <p>Prepoznavanje izpostavljenosti in področij, kjer je potrebna dodatna zaščita.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <h3>Optimizacija</h3>
+            <p>Uskladitev stroškov z obsegom kritja, da je rešitev učinkovita in pregledna.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <h3>Podpora</h3>
+            <p>Svetovanje ob spremembah, obnovah, škodnih dogodkih in novih potrebah.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark" id="reference">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Reference</div>
+          <h2 class="section-title">Prostor za reference, partnerje in podprte projekte.</h2>
+          <p class="section-text">
+            Spodnji elementi so pripravljeni kot premium kartice. V produkciji se lahko zamenjajo z dejanskimi logotipi, dobrodelnimi projekti ali študijami primerov.
+          </p>
+        </div>
+
+        <div class="reference-strip">
+          <div class="ref">Podjetja</div>
+          <div class="ref">Ustanove</div>
+          <div class="ref">Partnerji</div>
+          <div class="ref">Projekti</div>
+          <div class="ref">Zavarovanci</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="light" id="prednosti">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Prednosti</div>
+          <h2 class="section-title">Zakaj ekskluzivna prenova deluje bolje?</h2>
+          <p class="section-text">
+            Spletna stran dobi močnejšo vizualno identiteto, več zaupanja, jasnejše poti do povpraševanja in boljšo predstavitev strokovnosti.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-body">
+              <div class="icon">◆</div>
+              <h3>Prestižen prvi vtis</h3>
+              <p>Prvi zaslon deluje kot vstop v zasebno svetovalno pisarno, ne kot običajna zavarovalna stran.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-body">
+              <div class="icon">●</div>
+              <h3>Boljša uporabniška pot</h3>
+              <p>Obiskovalec hitro razume ponudbo in ima jasen naslednji korak: kontakt ali povpraševanje.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-body">
+              <div class="icon">↘</div>
+              <h3>Več zaupanja</h3>
+              <p>Premium kartice, proces dela in jasna struktura ustvarijo občutek stabilnega partnerja.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="dark" id="exclusive">
+      <div class="container split">
+        <div class="glass-box">
+          <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1500&q=85" alt="Exclusive advisory" style="width:100%;height:520px;object-fit:cover;border-radius:32px;">
+        </div>
+        <div>
+          <div class="kicker">Exclusive standard</div>
+          <h2 class="section-title">Spletna stran naj deluje kot zasebni svetovalni salon.</h2>
+          <p class="section-text">
+            Vizualni jezik je bolj umirjen, temnejši in prestižnejši. Zlati poudarki, več prostora,
+            manj hrupa in bolj premišljena sporočila ustvarijo občutek zaupanja pri zahtevnejših strankah.
+          </p>
+          <div class="benefits" style="margin-top:30px">
+            <div class="benefit"><span class="check">✓</span><div><strong>Manj generičnosti</strong><br>Bolj sofisticiran ton in bolj jasna premium pozicija.</div></div>
+            <div class="benefit"><span class="check">✓</span><div><strong>Več prestiža</strong><br>Temen luksuzen sistem z zlatimi detajli in močnejšo hierarhijo.</div></div>
+            <div class="benefit"><span class="check">✓</span><div><strong>Več zaupanja</strong><br>Struktura deluje bolj kot strokovno svetovanje kot prodajna spletna stran.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="kontakt">
+      <div class="container contact-grid">
+        <div>
+          <div class="eyebrow">Kontakt</div>
+          <h2 class="section-title">Pošljite povpraševanje ali nas kontaktirajte.</h2>
+          <p class="section-text">
+            Pripravljen je premium kontaktni blok z informacijami podjetja, obrazcem in jasnim pozivom k dejanju.
+          </p>
+
+          <div class="contact-card">
+            <strong>PRIORI ZAVAROVANJE d.o.o.</strong>
+            Cafova ulica 8<br>
+            2000 Maribor
+          </div>
+          <div class="contact-card">
+            <strong>Kontakt</strong>
+            Tel: 02 229 85 12<br>
+            Fax: 02 292 77 45<br>
+            Mail: info@priori-zav.si
+          </div>
+        </div>
+
+        <form class="form" onsubmit="event.preventDefault(); alert('Obrazec je demo. Za produkcijo ga povežite z e-pošto ali backendom.');">
+          <div class="section-head" style="margin-bottom:26px">
+            <div class="kicker">Povpraševanje</div>
+            <h3 class="section-title" style="font-size:36px">Kontaktni obrazec</h3>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label>Ime in priimek</label>
+              <input type="text" placeholder="Vaše ime" required>
+            </div>
+            <div class="field">
+              <label>Podjetje</label>
+              <input type="text" placeholder="Naziv podjetja">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label>E-pošta</label>
+              <input type="email" placeholder="vas@email.si" required>
+            </div>
+            <div class="field">
+              <label>Telefon</label>
+              <input type="tel" placeholder="Vaša številka">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Vrsta povpraševanja</label>
+            <select>
+              <option>Ocena tveganja</option>
+              <option>Optimizacija zavarovanj</option>
+              <option>Svetovanje pri škodah</option>
+              <option>Splošno povpraševanje</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Sporočilo</label>
+            <textarea placeholder="Na kratko opišite, kaj potrebujete."></textarea>
+          </div>
+
+          <button class="btn btn-primary submit" type="submit">Zasebno povpraševanje →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="brand">
+          <div class="brand-mark">P</div>
+          <div>
+            <small>Zavarovalno posredovanje</small>
+            <strong>PRIORI</strong>
+          </div>
+        </div>
+        <p style="margin-top:18px;max-width:460px">
+          Premium koncept spletne strani za sodobno predstavitev zavarovalnega posredovanja,
+          strokovnega svetovanja in optimizacije zavarovalnih programov.
+        </p>
+      </div>
+
+      <div>
+        <h4>Meni</h4>
+        <p><a href="#podjetje">O podjetju</a></p>
+        <p><a href="#storitve">Storitve</a></p>
+        <p><a href="#reference">Reference</a></p>
+        <p><a href="#kontakt">Kontakt</a></p>
+      </div>
+
+      <div>
+        <h4>Kontakt</h4>
+        <p>02 229 85 12</p>
+        <p>info@priori-zav.si</p>
+        <p>Cafova ulica 8, Maribor</p>
+      </div>
+    </div>
+
+    <div class="container copy">
+      © 2026 PRIORI ZAVAROVANJE d.o.o. — premium HTML redesign koncept.
+    </div>
+  </footer>
+</body>
+</html>
